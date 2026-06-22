@@ -1,6 +1,6 @@
 ---
 name: mining-global-freelance-saas-opportunities
-description: 전 세계 프리랜서/외주 개발 플랫폼(Upwork, Freelancer.com, Fiverr, Guru, PeoplePerHour, We Work Remotely, Toptal, Contra 등)의 의뢰글·프로젝트 공고를 분석해, 1인 인디해커가 월구독·크레딧으로 팔 B2B SaaS 기회(반복적이고 자동화 가능한 페인 포인트)를 발굴할 때 사용한다. 일감을 찾는 프리랜서용이 아니다. 싼 경로(WebFetch/RSS/공식 API/사이트맵)로 먼저 수집하고, 로그인·JS렌더·봇차단(403)으로 막힌 사이트는 Browser MCP로 승격하며 절대 조용히 스킵하지 않는다. 공고를 반복 페인 클러스터로 묶어 생산화 가능성 루브릭으로 점수화하고, 증거 기반·독립 감사를 거친 한국어 기회 리포트를 만든다. global freelance marketplace mining, micro-SaaS idea discovery, productized service, market opportunity, Upwork scraping.
+description: 전 세계 프리랜서/외주 개발 플랫폼(Upwork, Freelancer.com, Fiverr, Guru, PeoplePerHour, We Work Remotely, Toptal, Contra 등)의 의뢰글·프로젝트 공고를 분석해, 1인 인디해커가 월구독·크레딧으로 팔 B2B SaaS 기회(반복적이고 자동화 가능한 페인 포인트)를 발굴할 때 사용한다. 일감을 찾는 프리랜서용이 아니다. 싼 경로(WebFetch/RSS/공식 API/사이트맵)로 먼저 수집하고, 로그인·캡챠·JS렌더·봇차단(403)으로 막힌 사이트는 Browser MCP로 승격한다. 브라우저 미연결·로그인·캡챠 등 어떤 예기치 못한 이유로든 수집이 막히면 절대 조용히 스킵하지 않고 진행 중인 작업을 전면 중단한 뒤 사용자에게 보고하고 대기한다. 공고를 반복 페인 클러스터로 묶어 생산화 가능성 루브릭으로 점수화하고, 증거 기반·독립 감사를 거친 한국어 기회 리포트를 만든다. global freelance marketplace mining, micro-SaaS idea discovery, productized service, market opportunity, Upwork scraping.
 license: Proprietary. 자유 사용.
 ---
 
@@ -18,21 +18,68 @@ license: Proprietary. 자유 사용.
 - 한국 시장이 대상이면 자매 스킬 `mining-korea-freelance-saas-opportunities`를 쓴다. 본 스킬은 **글로벌(영어권) 소스 기본**.
 
 ## 핵심 원칙 (비협상)
-1. **조용한 실패 절대 금지.** 막히거나(403·로그인·SPA·타임아웃·빈결과) 예상 밖 상황이 나면 임의로 보류·생략·축소하지 말고 **탭/상태를 유지한 채 즉시 사용자에게 보고**하고 결정을 기다린다. "무거우니 미시도", "시간상", "depth 판단으로 생략" 같은 *자가발급 제약*으로 단계를 빼는 것은 위반이다. (자세한 절차는 `browser-mcp-access` 스킬 — **REQUIRED BACKGROUND**)
+1. **조용한 실패 절대 금지 — 막히면 전면 하드 중단·보고·대기.** 필요한 사이트에서 **어떤 예기치 못한 이유로든**(Browser MCP 미연결·로그인 벽·캡챠/봇차단·403·SPA 빈렌더·타임아웃·빈결과·그 외 무엇이든) 데이터 수집을 못 하면, **무조건 진행 중인 모든 작업을 즉시 멈추고**(동시에 돌던 싼 경로 수집까지 함께 중단), 지금까지의 증거·리포트 상태를 저장한 뒤, **탭/상태를 유지한 채 사용자에게 정확히 보고하고 사용자의 결정을 받을 때까지 대기**한다. 보고 없이 **조용히 실패해 다음 소스·단계로 넘어가는 것은 절대 금지**다. "무거우니 미시도", "시간상", "depth 판단으로 생략", "병렬로 계속하면 되니까" 같은 *자가발급 제약·우회*로 막힌 소스를 건너뛰는 것은 위반이다. 막힘 = 스킵 사유가 아니라 **중단·보고·대기 사유**다. (자세한 절차는 `browser-mcp-access` 스킬 — **REQUIRED BACKGROUND**)
 2. **증거 게이트.** 어떤 기회도 *저장된 산출물 파일 + 그 파일에서 따온 직접 인용* 없이는 랭킹될 수 없다. **"기억으로 결론" 금지**(포함도 배제도). 페이지를 열어 저장하지 않았으면 주장할 수 없다.
-3. **싼 경로 먼저, 막히면 Browser MCP 승격.** WebFetch/RSS/공식 API/사이트맵으로 되는 소스는 그것으로. 막힌 소스는 Browser MCP로 승격하되, **브라우저 미연결·로그인 필요 시 사용자에게 요청 후 대기**(원칙 1). 막힘 = 스킵 사유가 아니라 보고·승격 사유다.
+3. **싼 경로 먼저, 막히면 Browser MCP 승격, 그래도 막히면 하드 중단.** WebFetch/RSS/공식 API/사이트맵으로 되는 소스는 그것으로. 싼 경로가 막힌 소스는 Browser MCP로 승격을 *시도*한다. **승격조차 막히거나(브라우저 미연결·로그인·캡챠·봇차단 등) 불가능하면 원칙 1대로 전면 하드 중단·보고·대기**한다(병렬로 계속하며 우회 금지). 막힘 = 스킵 사유가 아니라 중단·보고·대기 사유다.
 4. **클러스터로 판단, 단건으로 판단 금지.** 눈에 띄는 공고 1건은 일화다. 제품은 **여러 다른 클라이언트에 걸쳐 같은 요청이 반복될 때만** 실재한다.
 5. **페르소나 고정 = 인디해커.** 모든 점수·결론은 "이걸 솔로가 몇 주 안에 만들어 구독/크레딧으로 팔 수 있나"의 렌즈로 본다.
 
-## 선행 확인 (시작 전)
-- **Browser MCP 의존성**: 글로벌 싼 소스(Freelancer.com·Guru·PeoplePerHour·We Work Remotely)는 **WebFetch만으로** 된다. 단 **Upwork·Wellfound·Workana·Contra 검색**은 Browser MCP가 필요하다. 이 소스에 도달하기 전에 `.mcp.json`의 `browsermcp` 서버 존재와 연결을 확인하고, 미연결이면 사용자에게 연결을 요청한다. 설치/연결 절차는 `browser-mcp-access` 스킬의 `references/setup-and-troubleshooting.md`를 따른다.
-- 도구명은 `mcp__browsermcp__browser_navigate`, `mcp__browsermcp__browser_snapshot` 등 완전수식명으로 호출한다.
+## 선행 확인 (시작 전) — Browser MCP 연결 게이트 ★필수★
+
+> **워크플로우 전체가 이 게이트를 통과해야 시작된다.** Browser MCP 없이는 Upwork(최대 소스)를 수집할 수 없으므로, 연결이 확인되지 않으면 싼 경로 수집도 시작하지 않는다.
+
+### Browser MCP 연결 확인 절차 (순서대로)
+
+**Step A — 실제 연결 테스트 (추정 금지):**
+ToolSearch로 `mcp__browsermcp__browser_navigate`를 조회해 스키마가 로드되는지 확인한다.
+- 로드 성공 → 연결됨. 워크플로우 시작.
+- 로드 실패("no match" / 스키마 없음) → Step B로.
+
+**Step B — 설치 여부 판별:**
+```bash
+# 1. mcp.json 확인
+cat ~/.claude/mcp.json 2>/dev/null || cat .mcp.json 2>/dev/null
+
+# 2. 패키지 확인
+npx -y @browsermcp/mcp@latest --version 2>&1
+```
+- `.mcp.json`에 `browsermcp` 항목 있음 + 패키지 정상 → **연결 끊김(disconnect)**. Step C로.
+- `.mcp.json`에 항목 없음 → **미설치**. Step D로.
+
+**Step C — 재연결 요청 (설치됨, 연결 끊김):**
+사용자에게 아래 메시지를 정확히 보내고 **작업 전체를 중단하고 대기한다**:
+
+> "Browser MCP가 설치되어 있지만 연결이 끊어져 있습니다. Upwork 수집에 필요합니다.
+> 아래 중 하나로 재연결해 주세요:
+> 1. Claude Code에서 `/mcp` 명령어 입력 후 `browsermcp` 서버 재시작
+> 2. Claude Code 세션 재시작 (종료 후 재실행)
+> 재연결 후 이 메시지에 '연결했어요' 또는 '준비됐어요'라고 답해주시면 이어서 진행합니다."
+
+**→ 사용자 응답 전까지 싼 경로 수집 포함 모든 작업 중단(원칙 1의 전면 하드 중단). 여기서 기다리는 것은 회피해야 할 'idle-block'이 아니라 규칙이 요구하는 의도적 대기다.**
+
+**Step D — 설치 + 설정 (미설치):**
+1. WebFetch로 `https://browsermcp.io` 또는 `https://github.com/browsermcp/mcp` 접속해 설치 방법을 확인한다.
+2. `.mcp.json`이 없거나 항목이 없으면 사용자에게 추가를 요청하거나 직접 작성한다:
+   ```json
+   { "mcpServers": { "browsermcp": { "type": "stdio", "command": "npx", "args": ["-y", "@browsermcp/mcp@latest"] } } }
+   ```
+3. 설치 후 Step C의 재연결 요청으로 이동.
+
+### 세션 중 수집 실패·연결 끊김 처리 (mid-session block)
+수집 도중 **어떤 소스에서든** 예기치 못한 수집 실패가 나면 — `mcp__browsermcp__*` 도구가 "no longer available"/호출 실패로 돌아오거나, 로그인 벽·캡챠·봇차단·403·타임아웃·빈결과 등 무엇이든 (원칙 1):
+1. **즉시 진행 중인 모든 작업을 멈춘다** (다른 싼 경로 수집 중이어도 함께 중단).
+2. 지금까지 저장된 증거 파일과 리포트를 현재 상태로 갱신한다.
+3. 리포트의 커버리지 매니페스트를 현재 상태로 갱신한다 (연결 끊김=`막힘-연결끊김-재연결대기`, 로그인·캡챠 등=`막힘-사용자조치대기`).
+4. 막힘 유형에 맞는 보고 메시지(연결 끊김=Step C, 로그인·캡챠 등=해당 조치 요청)를 사용자에게 보내고 **대기한다**.
+5. 사용자가 조치 완료(재연결·로그인·캡챠 해제 등)를 알리면, 중단 지점부터 재개한다.
+
+**도구명:** `mcp__browsermcp__browser_navigate`, `mcp__browsermcp__browser_snapshot` 등 완전수식명으로 호출한다.
 
 ## 워크플로우 (체크리스트 — 응답에 복사해 진행 표시)
 ```
 - [ ] Step 0: 입력 수집 + 리포트/증거 폴더 생성
 - [ ] Step 1: 계획 — 대상 플랫폼·쿼리 매트릭스·커버리지 매니페스트
-- [ ] Step 2: 수집 — 싼 경로 우선, 막힘은 Browser MCP 승격(무단 스킵 금지)
+- [ ] Step 2: 수집 — 싼 경로 우선, 막힘은 Browser MCP 승격→그래도 막히면 전면 하드 중단·보고·대기(무단 스킵 금지)
 - [ ] Step 3: 클러스터링 — 반복 페인으로 묶고 강도 정량화
 - [ ] Step 4: 생산화 점수 — 9차원 루브릭 + VETO + 가격모델 + 리프레임 (증거 게이트)
 - [ ] Step 5: 솔로핏 점수 + 랭킹
@@ -56,11 +103,11 @@ license: Proprietary. 자유 사용.
 ### Step 1 — 계획
 `references/platform-catalog.md`에서 대상 플랫폼을 고른다(접근경로 표시). 기본 1차 타겟: **Freelancer.com(API/RSS) + Guru + PeoplePerHour + We Work Remotely(RSS)** = 싼 경로. 2차(Browser MCP): **Upwork**(최대 규모) 우선, 그다음 Wellfound/Workana/Contra. 시드 입력에서 탐색 키워드 3~5개와 **소스별 쿼리 매트릭스**를 도출(`references/collection-and-access.md`). 리포트에 계획 + **커버리지 매니페스트 골격**(각 플랫폼: 상태=미수집, 접근경로=싼/브라우저)을 쓴다. 승인 기다리지 말고 자율 진행.
 
-### Step 2 — 수집 (접근 라우팅, 증거 저장, 무단 스킵 금지)
+### Step 2 — 수집 (접근 라우팅, 증거 저장, 막히면 전면 하드 중단·보고·대기)
 `references/collection-and-access.md`의 절차대로, 플랫폼마다 **싼 경로를 먼저 probe**한다.
 - 성공 → 목록·상세를 저장하고 각 공고를 **정규화 스키마**로 추출(아래). **싼 소스마다 ≥2 페이지(약 40건) 또는 더 적으면 사유 기록** — 페이지1만 긁고 끝내지 말 것.
-- 막힘(403·로그인·SPA 빈렌더·타임아웃·빈결과) → **Browser MCP로 승격**(원칙 1·3). **실패 산출물(에러/로그인벽 스크린샷)을 저장**하고, ★**에스컬레이션 기록 의무**: `evidence/{date}/escalation-{platform}.md`에 (사용자에게 보낸 정확한 메시지 + 사용자 결정[연결함/스킵승인/대기])을 적는다. 막힘을 *기록만* 하고 묻지 않으면 무단 스킵이다.
-- ★**대기 vs 시계 금지(idle-block 금지)**: 브라우저 미연결 + 예산이 짧으면 가만히 기다리지 말고, 에스컬레이션을 보낸 뒤 **싼 경로 수집을 병렬로 계속**한다. 예산 종료 시 그 소스를 `막힘-사용자연결대기`로 표시(깨끗한 스킵과 구별), 종료상태는 `budget-exhausted-with-gaps`. **"시간상/N분이라" 같은 자가발급 제약으로 스킵 금지.**
+- 싼 경로가 막힘(403·로그인·SPA 빈렌더·타임아웃·빈결과) → **Browser MCP로 승격을 시도**(원칙 3). **실패 산출물(에러/로그인벽/캡챠 스크린샷)을 저장**하고, ★**에스컬레이션 기록 의무**: `evidence/{date}/escalation-{platform}.md`에 (사용자에게 보낸 정확한 메시지 + 사용자 결정[연결함/조치함/스킵승인])을 적는다. 막힘을 *기록만* 하고 묻지 않으면 무단 스킵이다.
+- ★**승격조차 막히거나 불가능하면(브라우저 미연결·로그인·캡챠·봇차단·그 외 예기치 못한 이유) → 전면 하드 중단(원칙 1)**: 진행 중이던 **다른 싼 경로 수집까지 즉시 멈추고**, 증거·리포트·매니페스트를 현재 상태로 저장한 뒤, 위 에스컬레이션 메시지를 사용자에게 보내고 **사용자 결정을 받을 때까지 대기**한다. 사용자 결정 없이 다음 소스로 넘어가거나 병렬로 계속하는 것은 금지. **"시간상/N분이라" 같은 자가발급 제약으로 스킵 금지.** **사용자가 명시적으로 '스킵 승인'한 소스만** 매니페스트에 `막힘-사용자합의스킵`(사유·영향 명시)으로 남기고 진행한다. 사용자 미응답으로 최대 시간이 소진되면 그 소스를 `막힘-사용자조치대기`로 두고 종료상태 `budget-exhausted-with-gaps`로 정직히 마감한다.
 - **스니펫으로 결론 금지.** 인용할 공고/스레드는 실제 페이지를 열어 저장하고 그 파일에서 인용한다. 대용량이면 저장 후 `grep`으로 신호 라인(`$`, `monthly`, `recurring`, `automate`, `every`, `ongoing`)을 채굴하거나, 서브에이전트(Agent)에게 전량 정독시킨다(헤드라인 grep으로 깊이를 대체하지 말 것).
 
 **정규화 스키마(공고 1건):** `{ title, description, skills[], budget, rate_type(fixed/hourly/monthly), demand_count(입찰·제안·지원자수), posted_at, client_type, source, url }`. `demand_count`는 플랫폼 간 공통 **수요강도 랭커**(Freelancer **입찰수=HTML에서만, RSS엔 없음**, Guru 견적수, PeoplePerHour 제안수). 정량화 전 **중복제거·예산 sanitize·staleness 처리** 필수(`collection-and-access.md` §6).
